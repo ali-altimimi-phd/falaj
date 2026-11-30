@@ -42,7 +42,6 @@ reference:
   - falaj_summary
   - flow_duration
   - fdc_quantile
-  - plot.falaj_fdc
 
 - title: Is it changing?
   desc: >
