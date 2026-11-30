@@ -11,14 +11,22 @@ falaj discharge.
 
 ## Status
 
-Distributed from GitHub, not CRAN. The package is shared in the first instance
-so that the Ministry of Agriculture, Fisheries and Water Resources can see what
-it holds and judge whether further records would improve it.
+The package is currently distributed through GitHub and has not yet been
+submitted to CRAN. It is intended to support research on Omani aflaj and
+to facilitate collaboration with the Ministry of Agriculture, Fisheries
+and Water Resources in identifying additional hydrological records that
+would extend its research capabilities.
 
-The bundled datasets originate with agencies of the Government of the Sultanate
-of Oman and carry no redistribution licence; see `DATA-PROVENANCE.md`. The code
-is MIT-licensed, the data is not yet cleared, and the repository should stay
-private until it is.
+The bundled hydrological datasets originate from agencies of the
+Government of the Sultanate of Oman. The original research data were
+supplied to Ziyana Al-Rawahi in connection with her doctoral research
+and subsequently used in published scholarly work, including Al-Rawahi
+and Houser (2024). The provenance, processing, and known limitations of
+the datasets are documented in `DATA-PROVENANCE.md`.
+
+The R package source code is distributed under the MIT licence.
+The redistribution terms applicable to the underlying government
+datasets have not been separately established.
 
 ## Installation
 
