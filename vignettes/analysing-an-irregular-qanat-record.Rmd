@@ -1,0 +1,150 @@
+---
+title: "Analysing an irregular qanat discharge record"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Analysing an irregular qanat discharge record}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7,
+                      fig.height = 4.2, dpi = 110)
+```
+
+This vignette uses only synthetic data, so it runs with no bundled dataset and
+on any machine. The methods are the ones used on falaj Daris; the point is the
+order they are used in, and what each one is protecting you from.
+
+```{r setup}
+library(falaj)
+sim <- simulate_qanat(n_years = 35, obs_per_year = 12, seed = 42)
+str(sim$discharge)
+```
+
+`simulate_qanat()` returns a discharge record and a matching set of borehole
+water levels. It is **synthetic**: useful for examples and tests, never to be
+presented as observation.
+
+## 1. Validate before anything else
+
+```{r}
+q <- validate_discharge(sim$discharge)
+nrow(q)
+```
+
+`validate_discharge()` refuses a record whose two unit columns disagree, and
+refuses non-positive discharge. A groundwater-fed Dāwūdī falaj does not stop
+flowing; a zero in such a record is a data error, not an observation, and
+silently averaging it in understates every statistic downstream.
+
+## 2. Describe it
+
+```{r}
+falaj_summary(q, seed = 1)
+```
+
+Kurtosis here is **excess** kurtosis. That convention is worth stating
+whenever the number is quoted: for falaj Daris the excess value is 13.85 and
+the unsubtracted moment coefficient is 16.85, which look like different
+distributions.
+
+```{r, fig.alt = "Flow-duration curve"}
+fdc <- flow_duration(q)
+plot(fdc)
+fdc_quantile(fdc, c(0.05, 0.50, 0.95))
+```
+
+## 3. Ask whether it is changing — carefully
+
+The conventional answer:
+
+```{r}
+falaj_trend(q)
+```
+
+Now the same question allowing for the fact that consecutive gaugings are not
+independent. A falaj drains an aquifer slowly, so this month's flow is
+largely last month's continuing:
+
+```{r}
+mk_hamed_rao(q$q_ls)
+```
+
+Compare `p_naive` with `p_corrected`. On real falaj Daris data the
+`variance_inflation` is 5.7 and the p-value moves from 0.0003 to 0.13 — the
+difference between a published finding and none.
+
+An honest interval for the slope:
+
+```{r}
+block_bootstrap_slope(q$q_ls, block = 12, R = 300, seed = 1)
+```
+
+This resamples blocks of the **detrended residuals** and adds the trend back.
+Block-resampling the series itself is the obvious thing to do and it is wrong:
+blocks return in random order, which destroys the trend, so the quantiles
+describe the slope under the null of no trend. Pass `null = TRUE` if that is
+what you want.
+
+## 4. Step, or trend?
+
+A monotonic test cannot tell a slow slide from one sudden drop. Both make it
+significant; they mean entirely different things.
+
+```{r}
+changepoint_test(q$q_ls, q$date)
+```
+
+Read `pct_change` together with `mk_p_before` and `mk_p_after`. If the
+segments show no trend and the step is large, the record is a step — and on
+falaj Daris that is exactly the answer: a 38% drop in September 1999 with
+discharge *rising* on both sides of it.
+
+## 5. Only now, death time
+
+```{r}
+sens <- discharge_sensitivity(q, sim$levels, by = "borehole")
+sens
+```
+
+`by = "borehole"` converts each site's levels to anomalies about its own mean
+before averaging. Without it, raw elevations from boreholes at different
+ground levels are averaged together, and the result is biased — on the real
+twelve-borehole panel, by a factor of 2.8.
+
+```{r}
+rate <- mean(gwl_trend(sim$levels, by = "borehole")$drawdown_m_per_year)
+current <- mean(tail(q$q_ls, 36))
+death_time(current, sens$sensitivity, rate, from_year = 2020)
+```
+
+**Check the changepoint result before quoting this.** `death_time()`
+extrapolates a steady drawdown. If the record is a step, there is no steady
+drawdown to extrapolate and the answer has no support.
+
+## 6. Bringing in rainfall or flood
+
+```{r}
+set.seed(7)
+flood <- data.frame(
+  date      = seq(min(q$date), max(q$date), by = "day"),
+  flood_m3d = rgamma(as.integer(diff(range(q$date))) + 1, 0.02, 1e-5)
+)
+qf <- antecedent_recharge(q, flood, "flood_m3d",
+                          windows = c(3, 15, 45), prefix = "flood")
+head(qf[, c("date", "q_ls", "flood_3d", "flood_3d_cov", "flood_45d")])
+```
+
+Each window carries a `_cov` column giving the fraction of it the source
+record actually covers. A half-covered window totals low; without the
+coverage column that is indistinguishable from a dry spell.
+
+## In short
+
+1. `validate_discharge()` before anything.
+2. `falaj_summary()` and `flow_duration()` to describe.
+3. `falaj_trend()`, then `mk_hamed_rao()` to see whether it survives.
+4. `changepoint_test()` to ask whether it is a step at all.
+5. `discharge_sensitivity(by = ...)` and `death_time()` last, and only if
+   step four says the decline is a trend.

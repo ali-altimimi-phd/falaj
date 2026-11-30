@@ -1,0 +1,13 @@
+^data-raw$
+^DATA-PROVENANCE\.md$
+^\.Rproj\.user$
+^.*\.Rproj$
+^cran-comments\.md$
+^_pkgdown\.yml$
+^docs$
+^pkgdown$
+^\.github$
+^users_guide\.md$
+^satellite_verdict\.md$
+^github_handover\.md$
+^\.gitignore$

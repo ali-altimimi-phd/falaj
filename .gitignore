@@ -1,0 +1,34 @@
+# R session and build leftovers
+.Rproj.user/
+.Rhistory
+.Rapp.history
+.RData
+.Ruserdata
+*.Rproj
+.Renviron
+
+# Build and check products
+*.tar.gz
+*.tgz
+*.Rcheck/
+..Rcheck/
+
+# pkgdown builds the site; the GitHub Actions workflow deploys it to the
+# gh-pages branch, so the built site is never committed to main.
+docs/
+inst/doc/
+
+# Editor and OS
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*~
+
+# Original government source spreadsheets and local databases
+*.xls
+*.xlsx
+*.xlsm
+*.duckdb
+*.duckdb.wal

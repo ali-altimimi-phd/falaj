@@ -1,0 +1,131 @@
+url: https://ziyana-alrawahi-phd.github.io/falaj/
+
+template:
+  bootstrap: 5
+  bslib:
+    primary: "#2166AC"
+
+home:
+  title: Data and methods for the study of Omani aflaj
+  description: >
+    An R package for analysing qanat discharge records: irregular gauging
+    series, antecedent recharge, trend inference that survives serial
+    correlation, water quality indices, and the limits of satellite rainfall.
+
+navbar:
+  structure:
+    left:  [intro, reference, articles, news]
+    right: [search, github]
+
+articles:
+  - title: Worked analyses
+    navbar: ~
+    contents:
+    - falaj-daris
+    - analysing-an-irregular-qanat-record
+
+reference:
+- title: Reading and validating a record
+  desc: >
+    Getting an irregular gauging series into a shape the rest of the package
+    can work with, without inventing observations.
+  contents:
+  - read_falaj_discharge
+  - validate_discharge
+  - daily_axis
+  - align_to_daily_axis
+  - hydro_year
+  - hydro_season
+
+- title: Describing discharge
+  contents:
+  - falaj_summary
+  - flow_duration
+  - fdc_quantile
+  - plot.falaj_fdc
+
+- title: Is it changing?
+  desc: >
+    Consecutive gaugings are not independent, and a monotonic test cannot see
+    a step. Use these in order.
+  contents:
+  - falaj_trend
+  - mk_hamed_rao
+  - block_bootstrap_slope
+  - changepoint_test
+  - sen_slope_index
+
+- title: Recharge and the wadi
+  contents:
+  - antecedent_recharge
+  - interval_total
+  - days_since_event
+  - transmission_loss
+  - channel_recharge
+  - cmb_recharge
+  - effective_precip
+
+- title: Groundwater and the end of a falaj
+  contents:
+  - gwl_trend
+  - discharge_sensitivity
+  - death_time
+  - simulate_qanat
+
+- title: Water quality
+  desc: >
+    Implemented from Al-Kalbani et al. (2016), Satyanarayana et al. (2017)
+    and Ghrefat et al. (2011), each with a test reproducing a published value.
+  contents:
+  - as_meq
+  - eq_weights
+  - irrigation_indices
+  - irrigation_class
+  - richards_class
+  - iwqi
+  - dwqi
+  - piper_data
+  - gibbs_data
+
+- title: Satellite rainfall
+  desc: >
+    Ingest and diagnostics only. A bias correction was tested against the
+    gauges and failed out of sample, so it is not here.
+  contents:
+  - read_power
+  - grid_resolution_check
+  - gauge_satellite_bias
+
+- title: Falaj and wadi records
+  desc: Discharge, flood and rainfall records supplied by Omani agencies.
+  contents:
+  - daris_q
+  - tanuf_q
+  - khatmain_q
+  - abyadh_flood
+  - tanuf_flood
+  - rain_sayq
+  - rain_nizwa
+  - rain_mudayfy
+  - sites
+
+- title: Groundwater and infrastructure
+  contents:
+  - boreholes
+  - borehole_recession
+  - tanuf_dam
+  - dams
+
+- title: Published series and water balances
+  desc: Transcribed from the two theses that have attempted a water balance.
+  contents:
+  - water_balance
+  - daris_annual
+  - abyadh_flood_annual
+
+- title: Water quality reference data
+  contents:
+  - wq_nizwa
+  - wq_jabal_akhdar
+  - wq_standards
+  - iwqi_ratings

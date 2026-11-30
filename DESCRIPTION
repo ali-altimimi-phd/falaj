@@ -1,0 +1,47 @@
+Package: falaj
+Type: Package
+Title: Data and Methods for the Study of Omani Aflaj
+Version: 0.2.0
+Authors@R: c(
+    person(given = "Ziyana", family = "Al-Rawahi", role = "aut",
+           comment = "PhD"),
+    person(given = "Ali", family = "Al-Timimi", role = c("aut", "cre"),
+           email = "dr.ali.m.altimimi@gmail.com", comment = "PhD"),
+    person("Ministry of Agriculture, Fisheries and Water Resources, Sultanate of Oman",
+           role = "dtc"),
+    person("Directorate General of Civil Aviation and Meteorology, Sultanate of Oman",
+           role = "dtc"))
+Description: Data and analytical methods for the hydrological study of Omani
+    aflaj (traditional irrigation and qanat systems). Bundled datasets cover
+    falaj discharge, wadi flash-flood volumes, rainfall, borehole water levels,
+    recharge dams, and irrigation water quality. Analytical methods include
+    flow-duration curves, hydrological-year and season assignment,
+    antecedent-recharge windows, non-parametric trend estimation corrected
+    for serial correlation, changepoint detection, satellite rainfall
+    diagnostics, and irrigation water quality indices. The methods are
+    applicable to irregularly sampled hydrological time series and are not
+    restricted to a particular falaj or catchment.
+URL: https://github.com/ziyana-alrawahi-phd/falaj,
+    https://ziyana-alrawahi-phd.github.io/falaj/
+BugReports: https://github.com/ziyana-alrawahi-phd/falaj/issues
+License: MIT + file LICENSE
+Encoding: UTF-8
+LazyData: true
+LazyDataCompression: xz
+Depends: R (>= 4.1)
+Imports:
+    graphics,
+    stats,
+    utils
+Suggests:
+    boot,
+    testthat (>= 3.0.0),
+    knitr,
+    rmarkdown,
+    ggplot2,
+    readxl,
+    dplyr,
+    trend
+Config/testthat/edition: 3
+VignetteBuilder: knitr
+Config/roxygen2/version: 8.1.0
