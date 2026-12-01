@@ -1,8 +1,11 @@
 # data-raw/make_datasets_rawahi.R
 # Datasets transcribed from the two water-balance studies of the wadi
 # al-Abyadh alluvial aquifer:
-#   al-Habsi, S.N. (1994)  MS thesis, University of Wales. Figure 4.6, p. 87.
-#   al-Rawahi, Z. (2024)   PhD thesis. Tables 61, 62, 71, 74, 75.
+#   al-Habsi, S.N. (1994) "Falaj Daris: the maximum utilisation of the
+#     available groundwater in the Wadi Al-Abyadh Catchment in the Nizwa
+#     Region, Sultanate of Oman". Unpublished MS thesis, University of
+#     Wales, Cardiff. Figure 4.6, p. 87.
+#   al-Rawahi, Z.H. (2023)  PhD dissertation, George Mason University. Tables 61, 62, 71, 74, 75.
 # Values are transcribed verbatim from the sources; the only derived column is
 # borehole_recession$rate_m_per_yr. Internal inconsistencies in the sources are
 # preserved and documented in R/data.R, not corrected here.
@@ -10,7 +13,7 @@
 
 # ---- water_balance: both studies on a common schema -----------------------
 water_balance <- data.frame(
-  study     = c(rep("al-Habsi 1994", 8), rep("al-Rawahi 2024", 8)),
+  study     = c(rep("al-Habsi 1994", 8), rep("al-Rawahi 2023", 8)),
   period    = c(rep("calendar 1992", 8), rep("median annual, HY1993-2019", 8)),
   component = rep(c("mountain_front_recharge","falaj_tanuf_discharge",
                     "tanuf_dam_infiltration","channel_recharge",
@@ -27,7 +30,7 @@ water_balance$label <- c("Baseflow from Limestone","Falaj Tanuf","Capture by Dam
   "Channel recharge","Falaj Daris discharge","ET at Tanuf village",
   "Falaj Daris leakage","National Mineral Water Co.")
 water_balance$source <- c(rep("al-Habsi (1994) Figure 4.6, p. 87", 8),
-                          rep("al-Rawahi (2024) Tables 74-75, pp. 241-242", 8))
+                          rep("al-Rawahi (2023) Tables 74-75, pp. 241-242", 8))
 
 agg <- aggregate(volume_mcm ~ study + direction, water_balance, sum)
 bal <- reshape(agg, idvar="study", timevar="direction", direction="wide")
@@ -43,8 +46,8 @@ mfr <- data.frame(
              "Dry-period median Q50, POWER rain < 10 mm",
              "Dry-period median Q50, CHIRPS rain < 10 mm"),
   mfr_mcm = c(3.4, 3.8, 6.0, 6.3))
-base_in  <- bal$inflow_mcm [bal$study=="al-Rawahi 2024"]
-base_out <- bal$outflow_mcm[bal$study=="al-Rawahi 2024"]
+base_in  <- bal$inflow_mcm [bal$study=="al-Rawahi 2023"]
+base_out <- bal$outflow_mcm[bal$study=="al-Rawahi 2023"]
 mfr$inflow_mcm  <- round(base_in - 3.40 + mfr$mfr_mcm, 2)
 mfr$balance_mcm <- round(mfr$inflow_mcm - base_out, 2)
 mfr$sign <- ifelse(mfr$balance_mcm < 0, "depleting", "recharging")
@@ -59,8 +62,8 @@ storage <- data.frame(
   basis = c("12 boreholes, Thiessen polygons on 32.86 km2",
             "-2.98 MCM over 27 years",
             "inflow 7.54 - outflow 8.95"),
-  source = c("al-Rawahi (2024) p. 270 item 41","al-Rawahi (2024) p. 207 and p. 270 item 42",
-             "al-Rawahi (2024) p. 241 and p. 271 item 49"))
+  source = c("al-Rawahi (2023) p. 270 item 41","al-Rawahi (2023) p. 207 and p. 270 item 42",
+             "al-Rawahi (2023) p. 241 and p. 271 item 49"))
 print(storage)
 
 # ---- annual series --------------------------------------------------------
@@ -78,12 +81,12 @@ borehole_recession <- data.frame(
   recession_m=c(0.3,-0.86,-4.99,-6.65,-6.71,-7.71,-7.85,-10.96,-11.07,-11.41,-12.98,-17.64))
 borehole_recession$rate_m_per_yr <- round(-borehole_recession$recession_m/27, 3)
 
+# Paths are relative to the PACKAGE ROOT, matching the header note above and
+# make_datasets_wq.R. (They previously read file.path("falaj","data",...),
+# which only resolved when the script was run one level above the package.)
 for (nm in c("water_balance","daris_annual","abyadh_flood_annual","borehole_recession")) {
-  assign(nm, get(nm))
-  save(list=nm, file=file.path("falaj","data",paste0(nm,".rda")), compress="xz")
-  write.csv(get(nm), paste0(nm,".csv"), row.names=FALSE)
+  save(list = nm, file = file.path("data", paste0(nm, ".rda")), compress = "xz")
 }
-write.csv(bal,"wb_totals.csv",row.names=FALSE); write.csv(mfr,"wb_mfr_sensitivity.csv",row.names=FALSE)
-write.csv(storage,"wb_storage_estimates.csv",row.names=FALSE)
+cat("datasets written:", length(list.files("data")), "\n")
 cat("\nmean Daris annual vol (Table 62) =", round(mean(daris_annual$volume_mcm),3),
     " median =", round(median(daris_annual$volume_mcm),3), "\n")

@@ -12,14 +12,15 @@ A data frame with 37 rows and 2 columns:
 }
 }
 \source{
-al-Rawahi, Z. (2024) PhD thesis, Table 62, pp. 213-214.
+al-Rawahi, Z.H. (2023) PhD dissertation, George Mason
+  University, Table 62, pp. 213-214.
 }
 \usage{
 daris_annual
 }
 \description{
 Estimated annual discharge volume for hydrological years 1983-2019. Derived
-by al-Rawahi (2024) from the irregular gauged series by Stineman
+by al-Rawahi (2023) from the irregular gauged series by Stineman
 interpolation to monthly values, linear interpolation to daily values, and
 summation.
 }

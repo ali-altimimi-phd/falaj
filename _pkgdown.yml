@@ -25,6 +25,16 @@ articles:
     - analysing-an-irregular-qanat-record
 
 reference:
+- title: Recession analysis
+  desc: >
+    Aquifer properties and the active length of a falaj, inferred from the
+    discharge record alone (Parks & Smith 1983).
+  contents:
+  - recession_segments
+  - recession_constant
+  - aquifer_from_recession
+  - contributing_length
+
 - title: Reading and validating a record
   desc: >
     Getting an irregular gauging series into a shape the rest of the package

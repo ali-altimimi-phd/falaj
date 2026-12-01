@@ -8,6 +8,7 @@
 ^pkgdown$
 ^\.github$
 ^users_guide\.md$
+^falaj_getting_started\.md$
 ^satellite_verdict\.md$
 ^github_handover\.md$
 ^\.gitignore$

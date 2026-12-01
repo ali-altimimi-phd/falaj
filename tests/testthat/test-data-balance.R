@@ -3,7 +3,7 @@ test_that("water_balance reproduces both published totals", {
   hab <- d[d$study == "al-Habsi 1994", ]
   expect_equal(sum(hab$volume_mcm[hab$direction == "inflow"]),  12.8824, tolerance = 1e-9)
   expect_equal(sum(hab$volume_mcm[hab$direction == "outflow"]), 18.0955, tolerance = 1e-9)
-  raw <- d[d$study == "al-Rawahi 2024", ]
+  raw <- d[d$study == "al-Rawahi 2023", ]
   expect_equal(sum(raw$volume_mcm[raw$direction == "inflow"]),   7.54, tolerance = 1e-9)
   expect_equal(sum(raw$volume_mcm[raw$direction == "outflow"]),  8.95, tolerance = 1e-9)
   # her published net balance
@@ -12,7 +12,7 @@ test_that("water_balance reproduces both published totals", {
 })
 
 test_that("water_balance covers both studies on the same schema", {
-  expect_setequal(unique(water_balance$study), c("al-Habsi 1994", "al-Rawahi 2024"))
+  expect_setequal(unique(water_balance$study), c("al-Habsi 1994", "al-Rawahi 2023"))
   tab <- table(water_balance$component, water_balance$study)
   expect_true(all(tab == 1))
   expect_setequal(unique(water_balance$direction), c("inflow", "outflow"))

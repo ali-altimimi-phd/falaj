@@ -35,7 +35,8 @@
 #' @source Ministry of Agriculture, Fisheries and Water Resources, Sultanate of
 #'   Oman; gap-fill values from al-Habsi, S.N. (1994) "Falaj Daris: the maximum
 #'   utilisation of the available groundwater in the Wadi Al-Abyadh Catchment in
-#'   the Nizwa Region, Sultanate of Oman", MS thesis, University of Wales.
+#'   the Nizwa Region, Sultanate of Oman". Unpublished MS thesis, University of
+#'   Wales, Cardiff.
 #' @references Al-Rawahi, Z. and Houser, P.R. (2024) Preliminary Evidence for
 #'   the Decline in Discharge at Falaj Daris, Nizwa, Oman. \emph{SQU Journal for
 #'   Science} 29(1), 56-67. \doi{10.53539/squjs.vol29iss1pp56-67}
@@ -359,7 +360,7 @@
 #' Daris, from the two studies that have attempted one. Both are reproduced
 #' here on a common schema so that they can be compared directly.
 #'
-#' al-Habsi (1994) modelled a single calendar year, 1992. al-Rawahi (2024)
+#' al-Habsi (1994) modelled a single calendar year, 1992. al-Rawahi (2023)
 #' re-estimated every component from 27 hydrological years (1993-2019) and
 #' reports medians. al-Rawahi nets evapotranspiration at Tanuf village against
 #' the falaj Tanuf irrigation returns, giving a single inflow of 0.70 MCM; here
@@ -376,16 +377,16 @@
 #'   \item al-Habsi's Figure 4.6 states a change in storage of 5.2480 MCM, but
 #'     his own components give 18.0955 - 12.8824 = 5.2131 MCM, a residual of
 #'     0.0349 MCM.
-#'   \item al-Rawahi (2024, p. 212) quotes al-Habsi's balance as -5.159 MCM,
+#'   \item al-Rawahi (2023, p. 212) quotes al-Habsi's balance as -5.159 MCM,
 #'     which matches neither 5.2480 nor 5.2131.
-#'   \item al-Rawahi (2024, p. 212) dates al-Habsi's balance to April 1993 -
+#'   \item al-Rawahi (2023, p. 212) dates al-Habsi's balance to April 1993 -
 #'     April 1994; his figure is captioned 1992 and her own p. 213 states he
 #'     used calendar year 1992.
 #' }
 #'
 #' @format A data frame with 16 rows and 7 columns:
 #' \describe{
-#'   \item{study}{Source study, \code{"al-Habsi 1994"} or \code{"al-Rawahi 2024"}.}
+#'   \item{study}{Source study, \code{"al-Habsi 1994"} or \code{"al-Rawahi 2023"}.}
 #'   \item{period}{Period the figure refers to.}
 #'   \item{component}{Common component name used across both studies.}
 #'   \item{direction}{\code{"inflow"} or \code{"outflow"} with respect to the aquifer.}
@@ -393,8 +394,11 @@
 #'   \item{label}{The component's name as printed in the source.}
 #'   \item{source}{Table or figure the value was taken from.}
 #' }
-#' @source al-Habsi, S.N. (1994) MS thesis, University of Wales, Figure 4.6,
-#'   p. 87. al-Rawahi, Z. (2024) PhD thesis, Tables 74-75, pp. 241-242.
+#' @source al-Habsi, S.N. (1994) "Falaj Daris: the maximum utilisation of the
+#'   available groundwater in the Wadi Al-Abyadh Catchment in the Nizwa
+#'   Region, Sultanate of Oman". Unpublished MS thesis, University of Wales,
+#'   Cardiff, Figure 4.6, p. 87. al-Rawahi, Z.H. (2023) PhD dissertation,
+#'   George Mason University, Tables 74-75, pp. 241-242.
 #' @seealso \code{\link{tanuf_dam}} for the annual volumes held by the recharge
 #'   dam, which supplies the \code{tanuf_dam_infiltration} term.
 "water_balance"
@@ -402,7 +406,7 @@
 #' Annual discharge volume of falaj Daris
 #'
 #' Estimated annual discharge volume for hydrological years 1983-2019. Derived
-#' by al-Rawahi (2024) from the irregular gauged series by Stineman
+#' by al-Rawahi (2023) from the irregular gauged series by Stineman
 #' interpolation to monthly values, linear interpolation to daily values, and
 #' summation.
 #'
@@ -419,7 +423,8 @@
 #'   \item{hydro_year}{Hydrological year, labelled by its end year.}
 #'   \item{volume_mcm}{Discharge volume in million cubic metres.}
 #' }
-#' @source al-Rawahi, Z. (2024) PhD thesis, Table 62, pp. 213-214.
+#' @source al-Rawahi, Z.H. (2023) PhD dissertation, George Mason
+#'   University, Table 62, pp. 213-214.
 #' @seealso \code{\link{daris_q}} for the underlying gaugings.
 "daris_annual"
 
@@ -445,14 +450,15 @@
 #'   \item{hydro_year}{Hydrological year, labelled by its end year.}
 #'   \item{volume_mcm}{Flood volume in million cubic metres.}
 #' }
-#' @source al-Rawahi, Z. (2024) PhD thesis, Table 71, p. 238.
+#' @source al-Rawahi, Z.H. (2023) PhD dissertation, George Mason
+#'   University, Table 71, p. 238.
 #' @seealso \code{\link{abyadh_flood}} for the daily record.
 "abyadh_flood_annual"
 
 #' Net water level change at twelve wadi al-Abyadh boreholes
 #'
 #' Overall change in water level at each of the twelve boreholes between 1993
-#' and 2019, as reported by al-Rawahi (2024). These are endpoint-to-endpoint
+#' and 2019, as reported by al-Rawahi (2023). These are endpoint-to-endpoint
 #' differences, not fitted slopes, so they are not directly comparable with a
 #' Theil-Sen or ordinary least squares drawdown rate; \code{rate_m_per_yr} is
 #' the difference divided by 27 years and is provided only for scale.
@@ -469,7 +475,8 @@
 #'   \item{recession_m}{Change in water level over 1993-2019, metres; negative is a fall.}
 #'   \item{rate_m_per_yr}{Fall per year, metres, as \code{-recession_m / 27}.}
 #' }
-#' @source al-Rawahi, Z. (2024) PhD thesis, Table 61, pp. 205-206.
+#' @source al-Rawahi, Z.H. (2023) PhD dissertation, George Mason
+#'   University, Table 61, pp. 205-206.
 #' @seealso \code{\link{boreholes}} for the underlying water level record and
 #'   \code{\link{gwl_trend}} for anomaly-based trend estimation.
 "borehole_recession"

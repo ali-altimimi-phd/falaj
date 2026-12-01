@@ -13,14 +13,15 @@ A data frame with 12 rows and 3 columns:
 }
 }
 \source{
-al-Rawahi, Z. (2024) PhD thesis, Table 61, pp. 205-206.
+al-Rawahi, Z.H. (2023) PhD dissertation, George Mason
+  University, Table 61, pp. 205-206.
 }
 \usage{
 borehole_recession
 }
 \description{
 Overall change in water level at each of the twelve boreholes between 1993
-and 2019, as reported by al-Rawahi (2024). These are endpoint-to-endpoint
+and 2019, as reported by al-Rawahi (2023). These are endpoint-to-endpoint
 differences, not fitted slopes, so they are not directly comparable with a
 Theil-Sen or ordinary least squares drawdown rate; \code{rate_m_per_yr} is
 the difference divided by 27 years and is provided only for scale.

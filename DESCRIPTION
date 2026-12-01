@@ -1,7 +1,7 @@
 Package: falaj
 Type: Package
 Title: Data and Methods for the Study of Omani Aflaj
-Version: 0.2.0
+Version: 0.3.0
 Authors@R: c(
     person(given = "Ziyana", family = "Al-Rawahi", role = "aut",
            comment = "PhD"),
@@ -11,16 +11,13 @@ Authors@R: c(
            role = "dtc"),
     person("Directorate General of Civil Aviation and Meteorology, Sultanate of Oman",
            role = "dtc"))
-Description: Data and analytical methods for the hydrological study of Omani
-    aflaj (traditional irrigation and qanat systems). Bundled datasets cover
-    falaj discharge, wadi flash-flood volumes, rainfall, borehole water levels,
-    recharge dams, and irrigation water quality. Analytical methods include
-    flow-duration curves, hydrological-year and season assignment,
-    antecedent-recharge windows, non-parametric trend estimation corrected
-    for serial correlation, changepoint detection, satellite rainfall
-    diagnostics, and irrigation water quality indices. The methods are
-    applicable to irregularly sampled hydrological time series and are not
-    restricted to a particular falaj or catchment.
+Description: Curated hydrological records for the Falaj Daris qanat system at
+    Nizwa, Oman, together with functions for the descriptive and trend analysis
+    of irregularly sampled falaj discharge. Bundled datasets cover falaj
+    discharge, wadi flash-flood volume, rainfall and borehole water levels in
+    the wadi al-Abyadh catchment. Methods include flow-duration curves,
+    hydrological-year and season assignment, antecedent-recharge windows and
+    non-parametric trend estimation for irregular series.
 URL: https://github.com/ziyana-alrawahi-phd/falaj,
     https://ziyana-alrawahi-phd.github.io/falaj/
 BugReports: https://github.com/ziyana-alrawahi-phd/falaj/issues
