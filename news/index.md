@@ -1,5 +1,46 @@
 # Changelog
 
+## falaj 0.3.0
+
+### New: recession analysis
+
+A new class of method that runs on the falaj discharge record
+**alone** - no boreholes, no pumping test, no rain gauge. That is the
+one record the water ministries hold for essentially every falaj, so
+these functions apply across a national archive rather than only where
+extra instruments were installed.
+
+The implementation follows Parks, Y.P. and Smith, P.J. (1983) “Factors
+affecting the flow of aflaj in Oman: a modelling study”, *Journal of
+Hydrology* 65, 293-312 - a study of aflaj in Omani wadi gravels,
+validated against Omani field flow measurements.
+
+- [`recession_segments()`](https://ziyana-alrawahi-phd.github.io/falaj/reference/recession_segments.md)
+  identifies falling limbs in an irregular gauging record, with filters
+  on length, elapsed span and proportional drop.
+- [`recession_constant()`](https://ziyana-alrawahi-phd.github.io/falaj/reference/recession_constant.md)
+  fits the exponential recession `Q = Q0 exp(-t/kappa)` to each limb and
+  returns the distribution of `kappa`, with a
+  [`print()`](https://rdrr.io/r/base/print.html) summary and a
+  [`plot()`](https://rdrr.io/r/graphics/plot.default.html) method. Limbs
+  are flagged `resolved` on R-squared and length.
+- [`aquifer_from_recession()`](https://ziyana-alrawahi-phd.github.io/falaj/reference/aquifer_from_recession.md)
+  inverts their equation 6, `kappa = 4 R^2 S / (pi^2 T)`, to give
+  aquifer storage or transmissivity from the recession constant and the
+  wadi half-width. Parks and Smith note that this yields information
+  comparable to a pumping test, and that pumping tests in wadi gravels
+  present special difficulties.
+- [`contributing_length()`](https://ziyana-alrawahi-phd.github.io/falaj/reference/contributing_length.md)
+  estimates the active (water-collecting) length of the tunnel from the
+  peak discharge, a quantity that cannot be measured without entering
+  the falaj.
+
+Applied to the bundled records, falaj Daris gives 62 recession limbs
+covering 64% of its gaugings with a median `kappa` of 123 days; falaj
+Tanuf gives 56 limbs and a median of 59 days. The help pages document
+why `kappa` from an irregular record is an upper bound, and why a
+storage estimate derived from it should be read the same way.
+
 ## falaj 0.2.0
 
 Second pre-release. Still not on CRAN: the bundled records originate

@@ -6,6 +6,7 @@
 <url><loc>https://ziyana-alrawahi-phd.github.io/falaj/articles/falaj-daris.html</loc></url>
 <url><loc>https://ziyana-alrawahi-phd.github.io/falaj/articles/index.html</loc></url>
 <url><loc>https://ziyana-alrawahi-phd.github.io/falaj/authors.html</loc></url>
+<url><loc>https://ziyana-alrawahi-phd.github.io/falaj/falaj_getting_started.html</loc></url>
 <url><loc>https://ziyana-alrawahi-phd.github.io/falaj/github_handover.html</loc></url>
 <url><loc>https://ziyana-alrawahi-phd.github.io/falaj/index.html</loc></url>
 <url><loc>https://ziyana-alrawahi-phd.github.io/falaj/news/index.html</loc></url>
@@ -13,6 +14,7 @@
 <url><loc>https://ziyana-alrawahi-phd.github.io/falaj/reference/abyadh_flood_annual.html</loc></url>
 <url><loc>https://ziyana-alrawahi-phd.github.io/falaj/reference/align_to_daily_axis.html</loc></url>
 <url><loc>https://ziyana-alrawahi-phd.github.io/falaj/reference/antecedent_recharge.html</loc></url>
+<url><loc>https://ziyana-alrawahi-phd.github.io/falaj/reference/aquifer_from_recession.html</loc></url>
 <url><loc>https://ziyana-alrawahi-phd.github.io/falaj/reference/as_meq.html</loc></url>
 <url><loc>https://ziyana-alrawahi-phd.github.io/falaj/reference/block_bootstrap_slope.html</loc></url>
 <url><loc>https://ziyana-alrawahi-phd.github.io/falaj/reference/borehole_recession.html</loc></url>
@@ -20,6 +22,7 @@
 <url><loc>https://ziyana-alrawahi-phd.github.io/falaj/reference/changepoint_test.html</loc></url>
 <url><loc>https://ziyana-alrawahi-phd.github.io/falaj/reference/channel_recharge.html</loc></url>
 <url><loc>https://ziyana-alrawahi-phd.github.io/falaj/reference/cmb_recharge.html</loc></url>
+<url><loc>https://ziyana-alrawahi-phd.github.io/falaj/reference/contributing_length.html</loc></url>
 <url><loc>https://ziyana-alrawahi-phd.github.io/falaj/reference/daily_axis.html</loc></url>
 <url><loc>https://ziyana-alrawahi-phd.github.io/falaj/reference/dams.html</loc></url>
 <url><loc>https://ziyana-alrawahi-phd.github.io/falaj/reference/daris_annual.html</loc></url>
@@ -54,6 +57,8 @@
 <url><loc>https://ziyana-alrawahi-phd.github.io/falaj/reference/rain_sayq.html</loc></url>
 <url><loc>https://ziyana-alrawahi-phd.github.io/falaj/reference/read_falaj_discharge.html</loc></url>
 <url><loc>https://ziyana-alrawahi-phd.github.io/falaj/reference/read_power.html</loc></url>
+<url><loc>https://ziyana-alrawahi-phd.github.io/falaj/reference/recession_constant.html</loc></url>
+<url><loc>https://ziyana-alrawahi-phd.github.io/falaj/reference/recession_segments.html</loc></url>
 <url><loc>https://ziyana-alrawahi-phd.github.io/falaj/reference/richards_class.html</loc></url>
 <url><loc>https://ziyana-alrawahi-phd.github.io/falaj/reference/sen_slope_index.html</loc></url>
 <url><loc>https://ziyana-alrawahi-phd.github.io/falaj/reference/simulate_qanat.html</loc></url>

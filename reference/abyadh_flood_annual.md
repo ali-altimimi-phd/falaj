@@ -24,7 +24,8 @@ A data frame with 36 rows and 2 columns:
 
 ## Source
 
-al-Rawahi, Z. (2024) PhD thesis, Table 71, p. 238.
+al-Rawahi, Z.H. (2023) PhD dissertation, George Mason University, Table
+71, p. 238.
 
 ## Details
 

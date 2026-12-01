@@ -20,11 +20,22 @@ redistribution of these records.
 | Ministry of Agriculture, Fisheries and Water Resources | `daris_q`, `tanuf_q`, `khatmain_q`, `abyadh_flood`, `tanuf_flood`, `rain_mudayfy`, `boreholes`, `tanuf_dam` |
 | Directorate General of Civil Aviation and Meteorology | `rain_sayq`, `rain_nizwa` |
 | Doctoral dissertation (secondary compilation) | `dams` |
-| al-Habsi (1994), MS thesis, University of Wales | gap-fill rows within `daris_q`; the 1992 half of `water_balance` |
-| al-Rawahi (2024), PhD thesis | `daris_annual`, `abyadh_flood_annual`, `borehole_recession`; the 1993–2019 half of `water_balance` |
+| al-Habsi (1994), unpublished MS thesis, University of Wales, Cardiff | gap-fill rows within `daris_q`; the 1992 half of `water_balance` |
+| al-Rawahi (2023), PhD dissertation, George Mason University | `daris_annual`, `abyadh_flood_annual`, `borehole_recession`; the 1993–2019 half of `water_balance` |
 
 `sites` is derived wholly from the datasets above and contains no new
 measurements.
+
+Full citations for the two theses:
+
+- al-Habsi, S.N. (1994) “Falaj Daris: the maximum utilisation of the
+  available groundwater in the Wadi Al-Abyadh Catchment in the Nizwa
+  Region, Sultanate of Oman”. Unpublished MS thesis, University of
+  Wales, Cardiff.
+- al-Rawahi, Z.H. (2023) “The sustainability of an ancestral water
+  acquisition system: a study on falaj Daris, Nizwa, Oman”. PhD
+  dissertation, Environmental Science and Public Policy, George Mason
+  University, Fairfax, Virginia.
 
 The four datasets taken from the two theses are **transcribed published
 tables and figures**, not agency records. They are secondary, they are

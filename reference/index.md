@@ -1,5 +1,19 @@
 # Package index
 
+## Recession analysis
+
+Aquifer properties and the active length of a falaj, inferred from the
+discharge record alone (Parks & Smith 1983).
+
+- [`recession_segments()`](https://ziyana-alrawahi-phd.github.io/falaj/reference/recession_segments.md)
+  : Identify recession limbs in an irregular discharge record
+- [`recession_constant()`](https://ziyana-alrawahi-phd.github.io/falaj/reference/recession_constant.md)
+  : Fit exponential recession constants to a falaj discharge record
+- [`aquifer_from_recession()`](https://ziyana-alrawahi-phd.github.io/falaj/reference/aquifer_from_recession.md)
+  : Aquifer storage and transmissivity from a falaj recession constant
+- [`contributing_length()`](https://ziyana-alrawahi-phd.github.io/falaj/reference/contributing_length.md)
+  : Contributing length of a falaj from its peak discharge
+
 ## Reading and validating a record
 
 Getting an irregular gauging series into a shape the rest of the package

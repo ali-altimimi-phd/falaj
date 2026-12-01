@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">falaj</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -37,6 +37,23 @@
       <small>Source: <a href="https://github.com/ziyana-alrawahi-phd/falaj/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.3.0" id="falaj-030">falaj 0.3.0<a class="anchor" aria-label="anchor" href="#falaj-030"></a></h2>
+<div class="section level3">
+<h3 id="new-recession-analysis-0-3-0">New: recession analysis<a class="anchor" aria-label="anchor" href="#new-recession-analysis-0-3-0"></a></h3>
+<p>A new class of method that runs on the falaj discharge record <strong>alone</strong> - no boreholes, no pumping test, no rain gauge. That is the one record the water ministries hold for essentially every falaj, so these functions apply across a national archive rather than only where extra instruments were installed.</p>
+<p>The implementation follows Parks, Y.P. and Smith, P.J. (1983) “Factors affecting the flow of aflaj in Oman: a modelling study”, <em>Journal of Hydrology</em> 65, 293-312 - a study of aflaj in Omani wadi gravels, validated against Omani field flow measurements.</p>
+<ul><li>
+<code><a href="../reference/recession_segments.html">recession_segments()</a></code> identifies falling limbs in an irregular gauging record, with filters on length, elapsed span and proportional drop.</li>
+<li>
+<code><a href="../reference/recession_constant.html">recession_constant()</a></code> fits the exponential recession <code>Q = Q0 exp(-t/kappa)</code> to each limb and returns the distribution of <code>kappa</code>, with a <code><a href="https://rdrr.io/r/base/print.html" class="external-link">print()</a></code> summary and a <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code> method. Limbs are flagged <code>resolved</code> on R-squared and length.</li>
+<li>
+<code><a href="../reference/aquifer_from_recession.html">aquifer_from_recession()</a></code> inverts their equation 6, <code>kappa = 4 R^2 S / (pi^2 T)</code>, to give aquifer storage or transmissivity from the recession constant and the wadi half-width. Parks and Smith note that this yields information comparable to a pumping test, and that pumping tests in wadi gravels present special difficulties.</li>
+<li>
+<code><a href="../reference/contributing_length.html">contributing_length()</a></code> estimates the active (water-collecting) length of the tunnel from the peak discharge, a quantity that cannot be measured without entering the falaj.</li>
+</ul><p>Applied to the bundled records, falaj Daris gives 62 recession limbs covering 64% of its gaugings with a median <code>kappa</code> of 123 days; falaj Tanuf gives 56 limbs and a median of 59 days. The help pages document why <code>kappa</code> from an irregular record is an upper bound, and why a storage estimate derived from it should be read the same way.</p>
+</div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.2.0" id="falaj-020">falaj 0.2.0<a class="anchor" aria-label="anchor" href="#falaj-020"></a></h2>
 <p>Second pre-release. Still not on CRAN: the bundled records originate with agencies of the Government of the Sultanate of Oman and carry no redistribution licence. See <code>DATA-PROVENANCE.md</code>.</p>

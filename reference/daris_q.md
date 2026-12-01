@@ -56,8 +56,8 @@ A data frame with 446 rows and 9 columns:
 Ministry of Agriculture, Fisheries and Water Resources, Sultanate of
 Oman; gap-fill values from al-Habsi, S.N. (1994) "Falaj Daris: the
 maximum utilisation of the available groundwater in the Wadi Al-Abyadh
-Catchment in the Nizwa Region, Sultanate of Oman", MS thesis, University
-of Wales.
+Catchment in the Nizwa Region, Sultanate of Oman". Unpublished MS
+thesis, University of Wales, Cardiff.
 
 ## Details
 
