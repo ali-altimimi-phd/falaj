@@ -8,9 +8,11 @@ template:
 home:
   title: Data and methods for the study of Omani aflaj
   description: >
-    An R package for analysing qanat discharge records: irregular gauging
-    series, antecedent recharge, trend inference that survives serial
-    correlation, water quality indices, and the limits of satellite rainfall.
+    An R package for the hydrological study of Omani aflaj, providing
+    datasets and methods for discharge analysis, antecedent recharge,
+    trend inference adjusted for serial correlation, aquifer recession,
+    water-balance analysis, satellite rainfall and soil moisture
+    diagnostics, and irrigation water quality assessment.
 
 navbar:
   structure:
@@ -34,6 +36,14 @@ reference:
   - recession_constant
   - aquifer_from_recession
   - contributing_length
+
+- title: Water-balance analysis
+  desc: >
+    Annual aquifer water-balance assessment and estimation of
+    unmeasured water-balance components.
+  contents:
+  - water_balance_year
+  - balance_closure
 
 - title: Reading and validating a record
   desc: >
@@ -96,14 +106,16 @@ reference:
   - piper_data
   - gibbs_data
 
-- title: Satellite rainfall
+- title: Satellite rainfall and soil moisture
   desc: >
-    Ingest and diagnostics only. A bias correction was tested against the
-    gauges and failed out of sample, so it is not here.
+    Satellite data ingestion, comparison with ground observations,
+    rainfall diagnostics, and detection of wadi flow events using
+    soil moisture observations.
   contents:
   - read_power
   - grid_resolution_check
   - gauge_satellite_bias
+  - detect_flow_from_sm
 
 - title: Falaj and wadi records
   desc: Discharge, flood and rainfall records supplied by Omani agencies.

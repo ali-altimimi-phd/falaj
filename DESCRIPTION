@@ -1,23 +1,25 @@
 Package: falaj
 Type: Package
 Title: Data and Methods for the Study of Omani Aflaj
-Version: 0.3.0
+Version: 0.4.0
 Authors@R: c(
-    person(given = "Ziyana", family = "Al-Rawahi", role = "aut",
-           comment = "PhD"),
+    person(given = "Ziyana", family = "Al-Rawahi", role = "aut"),
     person(given = "Ali", family = "Al-Timimi", role = c("aut", "cre"),
-           email = "dr.ali.m.altimimi@gmail.com", comment = "PhD"),
+           email = "abjadknowledge@gmail.com"),
     person("Ministry of Agriculture, Fisheries and Water Resources, Sultanate of Oman",
            role = "dtc"),
     person("Directorate General of Civil Aviation and Meteorology, Sultanate of Oman",
            role = "dtc"))
-Description: Curated hydrological records for the Falaj Daris qanat system at
-    Nizwa, Oman, together with functions for the descriptive and trend analysis
-    of irregularly sampled falaj discharge. Bundled datasets cover falaj
-    discharge, wadi flash-flood volume, rainfall and borehole water levels in
-    the wadi al-Abyadh catchment. Methods include flow-duration curves,
-    hydrological-year and season assignment, antecedent-recharge windows and
-    non-parametric trend estimation for irregular series.
+Description: Data and analytical methods for the hydrological study of Omani
+    aflaj (traditional irrigation systems). Bundled datasets cover falaj
+    discharge, wadi flash-flood volumes, rainfall, borehole water levels,
+    recharge dams, and irrigation water quality. Analytical methods include
+    flow-duration curves, hydrological-year and season assignment,
+    antecedent-recharge analysis, non-parametric trend estimation adjusted
+    for serial correlation, changepoint detection, aquifer recession
+    analysis, groundwater discharge relationships, water-balance analysis,
+    satellite rainfall and soil moisture diagnostics, and irrigation water
+    quality indices.
 URL: https://github.com/ziyana-alrawahi-phd/falaj,
     https://ziyana-alrawahi-phd.github.io/falaj/
 BugReports: https://github.com/ziyana-alrawahi-phd/falaj/issues

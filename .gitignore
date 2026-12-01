@@ -32,3 +32,6 @@ desktop.ini
 *.xlsm
 *.duckdb
 *.duckdb.wal
+
+# Generated R package build metadata
+/build/
