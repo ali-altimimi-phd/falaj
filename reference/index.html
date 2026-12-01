@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">falaj</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -73,6 +73,29 @@
 
         </dt>
         <dd>Contributing length of a falaj from its peak discharge</dd>
+      </dl></div><div class="section level2">
+      <h2 id="water-balance-analysis">Water-balance analysis<a class="anchor" aria-label="anchor" href="#water-balance-analysis"></a></h2>
+
+      <div class="section-desc"><p>Annual aquifer water-balance assessment and estimation of unmeasured water-balance components.</p></div>
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="water_balance_year.html">water_balance_year()</a></code>
+
+        </dt>
+        <dd>Find candidate water balance years in a water-level record</dd>
+
+        <dt>
+
+          <code><a href="balance_closure.html">balance_closure()</a></code>
+
+        </dt>
+        <dd>Solve for an unknown water balance term by closing a near-stationary year</dd>
       </dl></div><div class="section level2">
       <h2 id="reading-and-validating-a-record">Reading and validating a record<a class="anchor" aria-label="anchor" href="#reading-and-validating-a-record"></a></h2>
 
@@ -366,9 +389,9 @@
         </dt>
         <dd>Gibbs diagram ratios and dominance field</dd>
       </dl></div><div class="section level2">
-      <h2 id="satellite-rainfall">Satellite rainfall<a class="anchor" aria-label="anchor" href="#satellite-rainfall"></a></h2>
+      <h2 id="satellite-rainfall-and-soil-moisture">Satellite rainfall and soil moisture<a class="anchor" aria-label="anchor" href="#satellite-rainfall-and-soil-moisture"></a></h2>
 
-      <div class="section-desc"><p>Ingest and diagnostics only. A bias correction was tested against the gauges and failed out of sample, so it is not here.</p></div>
+      <div class="section-desc"><p>Satellite data ingestion, comparison with ground observations, rainfall diagnostics, and detection of wadi flow events using soil moisture observations.</p></div>
 
       <dl></dl></div><div class="section level2">
 
@@ -395,6 +418,13 @@
 
         </dt>
         <dd>Compare a gauge record against a gridded rainfall product</dd>
+
+        <dt>
+
+          <code><a href="detect_flow_from_sm.html">detect_flow_from_sm()</a></code>
+
+        </dt>
+        <dd>Detect flood occurrence in a wadi from satellite soil moisture</dd>
       </dl></div><div class="section level2">
       <h2 id="falaj-and-wadi-records">Falaj and wadi records<a class="anchor" aria-label="anchor" href="#falaj-and-wadi-records"></a></h2>
 

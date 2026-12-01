@@ -1,5 +1,45 @@
 # Changelog
 
+## falaj 0.4.0
+
+### New: two methods that measure the consequences of rainfall, not rainfall
+
+Every rainfall-reconstruction method tested for this catchment fails on
+the wet extremes, which are the only events that drive recharge. NASA
+POWER reproduces the long-run total but detects 4 of 19 days above 20
+mm; SM2RAIN assumes runoff is zero, which breaks at saturation;
+autoregressive forecasting in an arid Gulf climate reaches a
+Nash-Sutcliffe coefficient of about 0.2. The functions added here
+instead measure what the rainfall did.
+
+- [`detect_flow_from_sm()`](https://ziyana-alrawahi-phd.github.io/falaj/reference/detect_flow_from_sm.md)
+  detects whether a wadi flowed, from satellite soil moisture alone, by
+  pairing each interval between consecutive observations with the event
+  record and reporting AUC and a contingency table. Validated on two
+  independently gauged Omani wadis: area under the curve 0.801 at wadi
+  al-Abyadh and 0.806 at wadi Tanuf, with the no-flood median soil
+  moisture agreeing to three decimal places between them. Detection
+  *improves* on larger events. Most wadis are ungauged and satellite
+  soil moisture is global, so the method reaches catchments that have
+  never been instrumented.
+- [`water_balance_year()`](https://ziyana-alrawahi-phd.github.io/falaj/reference/water_balance_year.md)
+  finds the years whose water table ends where it began, using per-site
+  anomalies so that a basin index is not governed by which sites were
+  being measured.
+  [`balance_closure()`](https://ziyana-alrawahi-phd.github.io/falaj/reference/balance_closure.md)
+  then solves for an unmeasured balance term on such a year. Because the
+  storage term is small in a near-stationary year, the answer barely
+  depends on specific yield - the parameter usually least well known.
+  Applied to wadi al-Abyadh this pins mountain-front recharge to 2.8-3.5
+  MCM/yr, excluding the two satellite-derived estimates that had made
+  the aquifer balance appear positive. Both implement Rezaei and
+  Mohammadi (2017).
+
+### Maintainer
+
+- Maintainer contact updated to <abjadknowledge@gmail.com> (Abjad
+  Knowledge Systems, Fairfax, Virginia).
+
 ## falaj 0.3.0
 
 ### New: recession analysis

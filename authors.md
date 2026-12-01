@@ -2,11 +2,9 @@
 
 ## Authors
 
-- **Ziyana Al-Rawahi**. Author.  
-  PhD
+- **Ziyana Al-Rawahi**. Author.
 
-- **Ali Al-Timimi**. Author, maintainer.  
-  PhD
+- **Ali Al-Timimi**. Author, maintainer.
 
 - **Ministry of Agriculture, Fisheries and Water Resources, Sultanate of
   Oman**. Data contributor.
@@ -20,13 +18,13 @@ Source:
 [`DESCRIPTION`](https://github.com/ziyana-alrawahi-phd/falaj/blob/main/DESCRIPTION)
 
 Al-Rawahi Z, Al-Timimi A (2026). *falaj: Data and Methods for the Study
-of Omani Aflaj*. R package version 0.3.0,
+of Omani Aflaj*. R package version 0.4.0,
 <https://github.com/ziyana-alrawahi-phd/falaj>.
 
     @Manual{,
       title = {falaj: Data and Methods for the Study of Omani Aflaj},
       author = {Ziyana Al-Rawahi and Ali Al-Timimi},
       year = {2026},
-      note = {R package version 0.3.0},
+      note = {R package version 0.4.0},
       url = {https://github.com/ziyana-alrawahi-phd/falaj},
     }

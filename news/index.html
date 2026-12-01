@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">falaj</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -37,6 +37,21 @@
       <small>Source: <a href="https://github.com/ziyana-alrawahi-phd/falaj/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.4.0" id="falaj-040">falaj 0.4.0<a class="anchor" aria-label="anchor" href="#falaj-040"></a></h2>
+<div class="section level3">
+<h3 id="new-two-methods-that-measure-the-consequences-of-rainfall-not-rainfall-0-4-0">New: two methods that measure the consequences of rainfall, not rainfall<a class="anchor" aria-label="anchor" href="#new-two-methods-that-measure-the-consequences-of-rainfall-not-rainfall-0-4-0"></a></h3>
+<p>Every rainfall-reconstruction method tested for this catchment fails on the wet extremes, which are the only events that drive recharge. NASA POWER reproduces the long-run total but detects 4 of 19 days above 20 mm; SM2RAIN assumes runoff is zero, which breaks at saturation; autoregressive forecasting in an arid Gulf climate reaches a Nash-Sutcliffe coefficient of about 0.2. The functions added here instead measure what the rainfall did.</p>
+<ul><li>
+<code><a href="../reference/detect_flow_from_sm.html">detect_flow_from_sm()</a></code> detects whether a wadi flowed, from satellite soil moisture alone, by pairing each interval between consecutive observations with the event record and reporting AUC and a contingency table. Validated on two independently gauged Omani wadis: area under the curve 0.801 at wadi al-Abyadh and 0.806 at wadi Tanuf, with the no-flood median soil moisture agreeing to three decimal places between them. Detection <em>improves</em> on larger events. Most wadis are ungauged and satellite soil moisture is global, so the method reaches catchments that have never been instrumented.</li>
+<li>
+<code><a href="../reference/water_balance_year.html">water_balance_year()</a></code> finds the years whose water table ends where it began, using per-site anomalies so that a basin index is not governed by which sites were being measured. <code><a href="../reference/balance_closure.html">balance_closure()</a></code> then solves for an unmeasured balance term on such a year. Because the storage term is small in a near-stationary year, the answer barely depends on specific yield - the parameter usually least well known. Applied to wadi al-Abyadh this pins mountain-front recharge to 2.8-3.5 MCM/yr, excluding the two satellite-derived estimates that had made the aquifer balance appear positive. Both implement Rezaei and Mohammadi (2017).</li>
+</ul></div>
+<div class="section level3">
+<h3 id="maintainer-0-4-0">Maintainer<a class="anchor" aria-label="anchor" href="#maintainer-0-4-0"></a></h3>
+<ul><li>Maintainer contact updated to <a href="mailto:abjadknowledge@gmail.com" class="email">abjadknowledge@gmail.com</a> (Abjad Knowledge Systems, Fairfax, Virginia).</li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.3.0" id="falaj-030">falaj 0.3.0<a class="anchor" aria-label="anchor" href="#falaj-030"></a></h2>
 <div class="section level3">

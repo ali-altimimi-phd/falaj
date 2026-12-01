@@ -147,6 +147,17 @@ discharge record alone (Parks & Smith 1983).
 - [`contributing_length()`](https://ziyana-alrawahi-phd.github.io/falaj/reference/contributing_length.md)
   : Contributing length of a falaj from its peak discharge
 
+## Water-balance analysis
+
+Annual aquifer water-balance assessment and estimation of unmeasured
+water-balance components.
+
+- [`water_balance_year()`](https://ziyana-alrawahi-phd.github.io/falaj/reference/water_balance_year.md)
+  : Find candidate water balance years in a water-level record
+- [`balance_closure()`](https://ziyana-alrawahi-phd.github.io/falaj/reference/balance_closure.md)
+  : Solve for an unknown water balance term by closing a near-stationary
+  year
+
 ## Reading and validating a record
 
 Getting an irregular gauging series into a shape the rest of the package
@@ -243,10 +254,11 @@ value.
 - [`gibbs_data()`](https://ziyana-alrawahi-phd.github.io/falaj/reference/gibbs_data.md)
   : Gibbs diagram ratios and dominance field
 
-## Satellite rainfall
+## Satellite rainfall and soil moisture
 
-Ingest and diagnostics only. A bias correction was tested against the
-gauges and failed out of sample, so it is not here.
+Satellite data ingestion, comparison with ground observations, rainfall
+diagnostics, and detection of wadi flow events using soil moisture
+observations.
 
 - [`read_power()`](https://ziyana-alrawahi-phd.github.io/falaj/reference/read_power.md)
   : Read a NASA POWER daily export
@@ -254,6 +266,8 @@ gauges and failed out of sample, so it is not here.
   : Do two points fall in the same satellite grid cell?
 - [`gauge_satellite_bias()`](https://ziyana-alrawahi-phd.github.io/falaj/reference/gauge_satellite_bias.md)
   : Compare a gauge record against a gridded rainfall product
+- [`detect_flow_from_sm()`](https://ziyana-alrawahi-phd.github.io/falaj/reference/detect_flow_from_sm.md)
+  : Detect flood occurrence in a wadi from satellite soil moisture
 
 ## Falaj and wadi records
 
